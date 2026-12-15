@@ -1,4 +1,4 @@
-import PokemonList from "@/component/pokedex";
+import PokemonList from "@/page/pokedex";
 
 export default function Home() {
   return <PokemonList />;

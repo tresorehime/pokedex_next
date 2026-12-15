@@ -1,20 +1,40 @@
-
 import Image from "next/image";
-import { fetchPokemon } from "@/api/api";
 
 const COUNT = 100;
 
+interface Pokemon {
+    id: number;
+    name: string;
+    sprites: {
+        other: {
+            "official-artwork": {
+                front_default: string;
+            };
+        };
+    };
+}
+
+async function fetchPokemon (id: number): Promise <Pokemon>{
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
+    if (!res.ok) {
+        throw new Error(`Erreur lors du fetch du Pokémon ${id}`);
+    }
+    return await res.json();
+}
+
 export default async function PokemonList() {
-    const ids = Array.from({ length: COUNT }, (_, i) => i + 1);
-    const pokemons = await Promise.all(ids.map((id) => fetchPokemon(id)));
+
+    const ids: number[] = Array.from({ length: COUNT }, (_, i) => i + 1);
+
+    const pokemons: Pokemon[] = await Promise.all(ids.map((id) => fetchPokemon(id)));
 
     return (
         <div className="pokedex">
             <h1 className="titre">Pokédex</h1>
 
             <div className="grille">
-                {pokemons.map((pokemon) => (
-                    <div key={pokemon.id} className="carte">
+                {pokemons.map( (pokemon) => (
+                    <div key={pokemon.name} className="carte">
             <span className="numero">
               #{String(pokemon.id).padStart(3, "0")}
             </span>

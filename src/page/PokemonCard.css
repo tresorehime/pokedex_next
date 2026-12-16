@@ -89,12 +89,6 @@
     border-top: 1px solid var(--border);
 }
 
-.pokemon-price {
-    color: var(--primary);
-    font-size: 15px;
-    font-weight: 900;
-}
-
 .view-details {
     color: var(--muted);
     font-size: 12px;
@@ -108,9 +102,5 @@
 
     .card-content h3 {
         font-size: 15px;
-    }
-
-    .pokemon-price {
-        font-size: 13px;
     }
 }

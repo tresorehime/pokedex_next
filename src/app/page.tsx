@@ -1,5 +1,12 @@
-import PokemonList from "@/page/pokedex";
+import { getPokemonList } from "@/logique/PokeApi";
+import PokemonCatalog from "@/page/PokemonCatalog";
 
-export default function Home() {
-  return <PokemonList />;
+export default async function Home() {
+  const pokemons = await getPokemonList(100);
+
+  return (
+      <main>
+        <PokemonCatalog pokemons={pokemons} />
+      </main>
+  );
 }

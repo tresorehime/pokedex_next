@@ -1,63 +1,39 @@
-body {
+
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary: #8B5CF6;
+  --primary-dark: #7041D8;
+  --lavender: #F0EAFE;
+  --background: #FAF9FF;
+  --white: #FFFFFF;
+  --text: #29243B;
+  --muted: #89859A;
+  --border: #ECE8F5;
+}
+
+* {
   margin: 0;
-  background: #0f172a;
-  font-family: Arial, sans-serif;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.pokedex {
-  min-height: 100vh;
-  background: linear-gradient(to bottom, #0f172a, #1e293b);
-  padding: 40px 16px;
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--background);
+  color: var(--text);
 }
 
-.titre {
-  text-align: center;
-  color: #a5f3fc;
-  font-size: 3rem;
-  margin: 0 0 40px 0;
-  letter-spacing: 0.05em;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.grille {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  max-width: 1152px;
-  margin: 0 auto;
+button, input {
+  font: inherit;
 }
 
-.carte {
-  background: #334155;
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s, background 0.2s;
-}
-
-.carte:hover {
-  transform: scale(1.05);
-  background: #475569;
-}
-
-.numero {
-  color: #94a3b8;
-  font-size: 0.875rem;
-  font-family: monospace;
-}
-
-.nom {
-  color: white;
-  font-weight: 600;
-  text-transform: capitalize;
-  margin: 4px 0 0 0;
-}
-
-.image {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
+button {
+  cursor: pointer;
 }

@@ -1,0 +1,41 @@
+import 'server-only';
+import type { PokeApi, Pokemon} from "@/interface/pokemon";
+import { comptePrix } from "@/logique/PokePrix";
+
+export class PokeApiError extends Error {
+    constructor(message: string, public status?: number) {
+        super(message);
+        this.name = "PokeApiError";
+    }
+}
+
+async function fetchPokemon (id: number | string): Promise <PokeApi>{
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
+    if (!res.ok) {
+        throw new PokeApiError(`PokéAPI a répondu ${res.status}`, res.status);
+    }
+    return await res.json();
+}
+
+function toPokemon(raw: PokeApi): Pokemon {
+    return {
+        id: raw.id,
+        name: raw.name,
+        imageUrl:
+            raw.sprites.other["official-artwork"].front_default ??
+            raw.sprites.front_default,
+        price: comptePrix(raw.base_experience ?? 0),
+        types: raw.types.map((t) => t.type.name),
+        stats: raw.stats.map((s) => ({ name: s.stat.name, value: s.base_stat })),
+    };
+}
+
+export async function getPokemonById(id: number | string): Promise<Pokemon> {
+    const raw = await fetchPokemon(id);
+    return toPokemon(raw);
+}
+
+export async function getPokemonList(count = 100): Promise<Pokemon[]> {
+    const ids: number[] = Array.from({ length: count }, (_, i) => i + 1);
+    return Promise.all(ids.map((id) => getPokemonById(id)));
+}

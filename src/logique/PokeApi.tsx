@@ -1,6 +1,5 @@
 import 'server-only';
 import type { PokeApi, Pokemon} from "@/interface/pokemon";
-import { comptePrix } from "@/logique/PokePrix";
 
 export class PokeApiError extends Error {
     constructor(message: string, public status?: number) {
@@ -24,7 +23,6 @@ function toPokemon(raw: PokeApi): Pokemon {
         imageUrl:
             raw.sprites.other["official-artwork"].front_default ??
             raw.sprites.front_default,
-        price: comptePrix(raw.base_experience ?? 0),
         types: raw.types.map((t) => t.type.name),
         stats: raw.stats.map((s) => ({ name: s.stat.name, value: s.base_stat })),
     };

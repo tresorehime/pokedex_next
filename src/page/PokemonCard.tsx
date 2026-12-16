@@ -5,7 +5,6 @@ import type { PokemonCardProps } from "@/interface/PokemonCardProps";
 import {
     formatId,
     capitalize,
-    formatPrice
 } from "@/logique/Format";
 
 import "./PokemonCard.css";
@@ -54,12 +53,8 @@ export default function PokemonCard({ pokemon }: PokemonCardProps) {
                     </div>
 
                     <div className="card-bottom">
-                        <span className="pokemon-price">
-                            {formatPrice(pokemon.price)}
-                        </span>
-
                         <span className="view-details">
-                            View →
+                            View details →
                         </span>
                     </div>
 

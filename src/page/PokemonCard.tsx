@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import type { PokemonCardProps } from "@/interface/PokemonCardProps";
@@ -9,12 +8,10 @@ import {
 
 import "./PokemonCard.css";
 
-
-
 export default function PokemonCard({ pokemon }: PokemonCardProps) {
 
     return (
-        <Link href={`/pokemon/${pokemon.id}`} className="pokemon-link">
+        <Link href={`/pokemonDetail/${pokemon.id}`} className="pokemon-link">
 
             <article className="pokemon-card">
 

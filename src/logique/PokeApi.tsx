@@ -25,6 +25,9 @@ function toPokemon(raw: PokeApi): Pokemon {
             raw.sprites.front_default,
         types: raw.types.map((t) => t.type.name),
         stats: raw.stats.map((s) => ({ name: s.stat.name, value: s.base_stat })),
+        height: raw.height / 10,
+        weight: raw.weight / 10,
+        abilities: raw.abilities.map((a) => a.ability.name),
     };
 }
 

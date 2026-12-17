@@ -12,6 +12,9 @@ export interface PokeApi {
     };
     types: { slot: number; type: { name: string } }[];
     stats: { base_stat: number; stat: { name: string } }[];
+    height: number;
+    weight: number;
+    abilities: { ability: { name: string }; is_hidden: boolean }[];
 }
 
 export interface PokemonStat {
@@ -25,4 +28,7 @@ export interface Pokemon {
     imageUrl: string | null;
     types: string[];
     stats: PokemonStat[];
+    height: number;
+    weight: number;
+    abilities: string[];
 }

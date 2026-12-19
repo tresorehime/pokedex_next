@@ -38,5 +38,10 @@ export async function getPokemonById(id: number | string): Promise<Pokemon> {
 
 export async function getPokemonList(count = 100): Promise<Pokemon[]> {
     const ids: number[] = Array.from({ length: count }, (_, i) => i + 1);
-    return Promise.all(ids.map((id) => getPokemonById(id)));
+    const settled = Promise.allSettled(ids.map((id) => getPokemonById(id)));
+
+    return (await settled)
+        .filter((r): r is PromiseFulfilledResult<Pokemon> => r.status === "fulfilled")
+        .map((r) => r.value);
+
 }
